@@ -447,3 +447,24 @@ footer .wrap { position: relative; }
 details.how { margin: 0 0 18px; }
 details.how summary { cursor: pointer; font-weight: 700; }
 @media (max-width: 760px) { .i18n-switch { order: 2; margin-left: auto; } .nav-cta { order: 2; } }
+
+/* --- blog post rich body (## headings, links, figures — assets/blog.js) ------ */
+.post-view { animation: postFadeUp .7s var(--ease) both; }
+@keyframes postFadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.post-view h2.post-h2 { font-size: 1.55rem; line-height: 1.25; margin: 36px 0 12px; }
+.post-view p a { font-weight: 600; text-decoration: underline; }
+.post-figure { margin: 28px 0; animation: postSway 7s ease-in-out infinite alternate; }
+.post-figure img {
+  display: block; width: 100%; height: auto;
+  border-radius: var(--radius); box-shadow: var(--shadow-lift);
+}
+@keyframes postSway {
+  from { transform: rotate(-.5deg) translateY(0); }
+  to { transform: rotate(.5deg) translateY(-5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .post-view, .post-figure { animation: none !important; }
+}

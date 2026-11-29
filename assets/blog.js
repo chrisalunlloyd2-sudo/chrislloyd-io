@@ -100,6 +100,56 @@
     setMeta("name", "twitter:description", desc);
   }
 
+  // Rich body items: "## " headings, [label](url) links, {img, alt} figures.
+  // Built entirely from DOM nodes and text nodes — post text is never
+  // injected as HTML, so posts stay XSS-safe.
+  function safeHref(url) {
+    if (/^https?:\/\//i.test(url)) return url;
+    if (url.indexOf("//") === 0) return null;
+    if (/^[a-z0-9._\-\/?#=&%~+]+$/i.test(url)) return url;
+    return null;
+  }
+  function appendRichText(parent, text) {
+    var re = /\[([^\]]+)\]\(([^)\s]+)\)/g;
+    var last = 0, m;
+    while ((m = re.exec(text)) !== null) {
+      if (m.index > last) parent.appendChild(document.createTextNode(text.slice(last, m.index)));
+      var href = safeHref(m[2]);
+      if (href) {
+        var a = document.createElement("a");
+        a.href = href;
+        a.textContent = m[1];
+        parent.appendChild(a);
+      } else {
+        parent.appendChild(document.createTextNode(m[1]));
+      }
+      last = m.index + m[0].length;
+    }
+    if (last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
+  }
+  function renderBodyItem(view, item) {
+    if (item && typeof item === "object" && item.img) {
+      var fig = el("figure", "post-figure");
+      var img = document.createElement("img");
+      img.src = item.img;
+      img.alt = item.alt || "";
+      img.loading = "lazy";
+      fig.appendChild(img);
+      view.appendChild(fig);
+      return;
+    }
+    var s = String(item);
+    if (s.indexOf("## ") === 0) {
+      var h = el("h2", "post-h2");
+      appendRichText(h, s.slice(3));
+      view.appendChild(h);
+    } else {
+      var p = el("p");
+      appendRichText(p, s);
+      view.appendChild(p);
+    }
+  }
+
   function renderPost(p) {
     var view = document.getElementById("post-view");
     var list = document.getElementById("post-list");
@@ -108,7 +158,7 @@
     view.hidden = false;
     view.appendChild(el("p", "blog-date", fmtDate(p.date)));
     var paras = typeof p.body === "string" ? [p.body] : (p.body || []);
-    paras.forEach(function (t) { view.appendChild(el("p", null, t)); });
+    paras.forEach(function (item) { renderBodyItem(view, item); });
     var back = el("a", "back-link", t("← All posts"));
     back.href = "blog.html";
     view.appendChild(back);
