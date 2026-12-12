@@ -117,7 +117,12 @@ Conversion and leads
 ### Phase 3: local pages that earn their place (21-30)
 21. [ ] Owner picks 3 services for the matrix.
 22. [ ] Area template gains a service section (real photos only).
-23. [ ] content_density.py; generate only passing pages.
+23. [x] 2026-12-12 content_density.py; generate only passing pages (task 176) --
+    scripts/content_density.py: pinned trigram metric (non-[a-z0-9]->'#', |A n B|/min, min==0 -> 1.0) +
+    owner-field gate; gen_area_pages.build_all generates only passing pages (per-page "skip" lines, no prune,
+    stale-html left alone); scripts/test_content_density.py 5/5 (real-data pin: 4/4 pass, max pair
+    sherwood-park/spruce-grove 0.533 in [0.50,0.60)). Hygiene: generator now also emits the goatcounter
+    script tag the four committed pages carried by hand, so gen is byte-idempotent vs the live pages again.
 24. [ ] density-check bot before deploy.
 25. [ ] Service-area page with owner travel notes.
 26. [ ] Breadcrumb schema.
