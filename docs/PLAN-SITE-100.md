@@ -123,7 +123,10 @@ Conversion and leads
     stale-html left alone); scripts/test_content_density.py 5/5 (real-data pin: 4/4 pass, max pair
     sherwood-park/spruce-grove 0.533 in [0.50,0.60)). Hygiene: generator now also emits the goatcounter
     script tag the four committed pages carried by hand, so gen is byte-idempotent vs the live pages again.
-24. [ ] density-check bot before deploy.
+24. [x] 2026-12-12 density-check bot before deploy (task 179) -- .github/workflows/deploy.yml
+    build job gains a fail-closed gate step (python3 scripts/content_density.py) between
+    configure-pages and upload-pages-artifact; gate failure blocks the Pages upload, human
+    report lands in the Actions log. No other workflow changes; gate only reads.
 25. [ ] Service-area page with owner travel notes.
 26. [ ] Breadcrumb schema.
 27. [ ] Blog -> area page links by tag.
