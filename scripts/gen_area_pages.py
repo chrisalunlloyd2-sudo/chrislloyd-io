@@ -21,6 +21,10 @@ Copy in data/area-pages.json is marked \"draft\": true — the pages therefore
 include a visible draft note until the owner flips the top-level flag to false.
 Idempotent: re-running rewrites the same files. Run scripts/gen_sitemap.py
 afterwards so the sitemap picks the pages up.
+
+Gate (SITE step 23): only pages passing scripts/content_density.py — owner
+fields present AND text < 60% trigram-overlap with every sibling — are
+generated; failing pages are reported ("skip <slug>: ...) and left untouched.
 """
 import json
 import os
@@ -29,6 +33,7 @@ import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sitechrome
+import content_density
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "data", "area-pages.json")
@@ -273,6 +278,7 @@ def render(page, is_draft, faq_entries=None):
 </script>
 <script src="assets/fx.js" defer></script>
 <script src="assets/visit-ping.js" defer></script>
+<script data-goatcounter="https://chrizlloyd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
 """
@@ -294,8 +300,12 @@ def build_all():
     data = load_data()
     is_draft = bool(data.get("draft", False))
     faq_entries = load_faq()
+    passing, report = content_density.passing_pages(data)
+    for entry in report:
+        if not entry["pass"]:
+            print("skip %s: %s" % (entry["slug"], "; ".join(entry["reasons"])))
     out = []
-    for page in data["pages"]:
+    for page in passing:
         out.append((os.path.join(ROOT, page["slug"] + ".html"),
                     page, render(page, is_draft, faq_entries)))
     return out, is_draft
