@@ -149,7 +149,7 @@ Conversion and leads
 29. [x] 2026-12-13 sitemap covers every crawlable page; generator discovers
     root *.html == crawl_links set; fixed is_placeholder TypeError on dict-shaped
     post bodies (task 183). 13 URLs.
-30. [ ] Tag site-local-pages.
+30. [x] 2026-12-13 Annotated tag site-local-pages pushed (phase 3 close) (task 184).
 
 ### Phase 4: NAP, GBP, citations (31-40) [owner-gated]
 31. [ ] site.json address/phone/hours fields (empty until owner fills).
