@@ -92,6 +92,22 @@ class TestSitemap(unittest.TestCase):
                 "body": ["Actual trade notes."]}
         self.assertFalse(gen_sitemap.is_placeholder(real))
 
+    def test_is_placeholder_tolerates_dict_body_items(self):
+        # Task 183: posts.json bodies embed dict (image) entries between str
+        # items — the old " ".join(body) crashed with TypeError on the maple
+        # post and made gen_sitemap.py unrunnable on real data.
+        import gen_sitemap
+        real = {"id": "maple-syrup-the-whole-story",
+                "excerpt": "Why maple syrup grades changed in 2025",
+                "body": ["Intro text.", {"image": "img/maple.jpg", "alt": "syrup"},
+                         "More text."]}
+        self.assertFalse(gen_sitemap.is_placeholder(real))
+        # a PLACEHOLDER marker in a str item still flags True even when the
+        # body also carries dict entries
+        ph = {"id": "ph", "excerpt": "Draft",
+              "body": [{"image": "img/x.jpg", "alt": "x"}, "PLACEHOLDER EXAMPLE"]}
+        self.assertTrue(gen_sitemap.is_placeholder(ph))
+
     def test_load_posts_returns_list(self):
         import gen_sitemap
         posts = gen_sitemap.load_posts()
@@ -105,6 +121,14 @@ class TestSitemap(unittest.TestCase):
             src = fh.read()
         self.assertIn('"products.html"', src)
 
+    def test_static_page_set_matches_crawl_links(self):
+        # Task 183: the sitemap's static-page discovery must define the same
+        # set as the crawler so both cover the site's root *.html pages.
+        import crawl_links
+        import gen_sitemap
+        self.assertEqual(sorted(gen_sitemap.load_static_pages()),
+                         sorted(crawl_links.local_pages()))
+
     def test_generated_sitemap_includes_every_url_source(self):
         import gen_sitemap
         with open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8") as fh:
@@ -114,6 +138,14 @@ class TestSitemap(unittest.TestCase):
         self.assertIn("blog.html", content)
         for slug_file in gen_sitemap.load_area_pages():
             self.assertIn(slug_file, content)
+        # Task 183: discovery covers every root page, not just the lead trio
+        # + area pages, and the committed sitemap carries them plus the newest
+        # real post.
+        self.assertIn("benjamin-moore.html", content)
+        self.assertIn("maple-grades.html", content)
+        self.assertIn("blog.html?post=maple-syrup-the-whole-story", content)
+        for rel in gen_sitemap.load_static_pages():
+            self.assertIn(rel, content)
 
     def test_default_run_never_emits_hreflang_or_changes_url_count(self):
         """--langs is opt-in (PLAN-SITE-100 step 51/52); the live site has no localized
