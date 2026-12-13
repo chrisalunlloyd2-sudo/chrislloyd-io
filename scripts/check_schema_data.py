@@ -6,7 +6,9 @@ Asserts the JSON-LD contracts WITHOUT a browser:
      telephone, streetAddress/postalCode) matches data/site.json.
   2. Index block carries url/image/logo/sameAs; placeholder socials are absent.
   3. Area pages (st-albert, sherwood-park, leduc, spruce-grove) each carry a
-     JSON-LD block that parses and matches the same NAP.
+     JSON-LD block that parses and matches the same NAP, plus exactly one
+     BreadcrumbList crumb whose URLs follow gen_area_pages.base_url() truth:
+     2 levels, Home at the canonical base -> the page itself (task 180).
   4. data/faq.json: at least 6 entries, each with non-empty q and a (FAQPage contract
      served by assets/main.js renderFAQ — no static duplicate in the HTML).
      Entries may also carry "areas": [page slugs or "all"] — every generated area
@@ -31,6 +33,16 @@ try:
 except (OSError, json.JSONDecodeError):
     AREA_CITY = {}
 PAGES_BASE = "https://chrisalunlloyd2-sudo.github.io/chrislloyd-io/"
+# Generator truth is gen_area_pages.base_url(): site.json canonicalBase (rstrip "/"
+# + "/") when set, else the default Pages base above.
+DEFAULT_PAGES_BASE = PAGES_BASE
+try:
+    _cb = (json.load(open(os.path.join(ROOT, "data", "site.json"),
+                          encoding="utf-8")).get("site", {}).get("canonicalBase") or "").strip()
+    if _cb:
+        PAGES_BASE = _cb.rstrip("/") + "/"
+except (OSError, json.JSONDecodeError):
+    pass
 GITHUB_URL = "https://github.com/chrisalunlloyd2-sudo"
 EXPECTED_SAMEAS = [s["url"] for s in json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "site.json"), encoding="utf-8")).get("socials", []) if s.get("url") and s.get("placeholder") is False]
 
@@ -124,6 +136,27 @@ for slug in AREA_SLUGS:
                f"plus drywall repair and small renovation work. "
                f"Based in nearby Edmonton — tidy prep, honest quotes."),
               f"got {abiz.get('description')!r}")
+    crumbs = [b for b in ablocks
+              if b.get("@type") == "BreadcrumbList" and "__parse_error__" not in b]
+    check(f"[{slug}] exactly one BreadcrumbList JSON-LD", len(crumbs) == 1,
+          f"got {len(crumbs)}")
+    if len(crumbs) == 1:
+        items = [it for it in (crumbs[0].get("itemListElement") or [])
+                 if isinstance(it, dict)]
+        poss = [it.get("position") for it in items]
+        check(f"[{slug}] breadcrumb positions strictly ascending 1..n",
+              poss == list(range(1, len(poss) + 1)), f"got {poss!r}")
+        if poss and poss != list(range(1, len(poss) + 1)):
+            poss = None  # item checks below only make sense on a valid ladder
+        if poss and len(items) >= 1:
+            check(f"[{slug}] breadcrumb position-1 item is base_url(), named Home",
+                  items[0].get("item") == PAGES_BASE and items[0].get("name") == "Home",
+                  f"got {items[0].get('item')!r} / {items[0].get('name')!r}")
+        if poss and len(items) >= 2:
+            check(f"[{slug}] breadcrumb position-2 item is this page's URL",
+                  items[1].get("item") == PAGES_BASE + slug + ".html"
+                  and items[1].get("name") == AREA_CITY.get(slug, slug),
+                  f"got {items[1].get('item')!r} / {items[1].get('name')!r}")
 
 # --- 4: FAQ data contract ------------------------------------------------------
 faq = json.loads(read("data/faq.json")).get("faq", [])

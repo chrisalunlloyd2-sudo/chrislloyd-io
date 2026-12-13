@@ -9,7 +9,8 @@ One HTML file per entry in data/area-pages.json -> pages[].slug (st-albert.html,
 sherwood-park.html, leduc.html, spruce-grove.html), written beside index.html
 in the repo root. Pages are fully static (no JS deps), reuse assets/style.css,
 carry per-page canonical/OG/Twitter meta plus LocalBusiness JSON-LD with
-areaServed limited to that city, and link to the main site's contact section.
+areaServed limited to that city, a BreadcrumbList JSON-LD crumb
+(Home -> the page; SITE step 26), and link to the main site's contact section.
 
 Each page also renders a static, no-JS FAQ section — pure <details>/<summary>
 markup reusing the home page's .faq-list/.faq-item styles — built from
@@ -127,6 +128,25 @@ def faq_jsonld(entries):
     return json.dumps(data, indent=2, ensure_ascii=False)
 
 
+def breadcrumb_jsonld(base, slug, name):
+    """BreadcrumbList JSON-LD for a flat area page: exactly Home -> the page.
+
+    Truth is 2 levels (no /services/ parent URL exists to point at):
+    position 1 "Home" at the canonical base, position 2 `name` at
+    base + slug + ".html". Single-line JSON, like the other head blocks.
+    """
+    data = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": base},
+            {"@type": "ListItem", "position": 2, "name": name,
+             "item": base + slug + ".html"},
+        ],
+    }
+    return json.dumps(data, ensure_ascii=False)
+
+
 def jsonld_for(page):
     city = page["city"]
     biz = {
@@ -167,6 +187,9 @@ def render(page, is_draft, faq_entries=None):
     faq_html = faq_section_html(matches)
     faq_ld_block = "" if not matches else (
         f'<script type="application/ld+json">\n{faq_jsonld(matches)}\n</script>\n')
+    crumb_ld_block = (
+        f'<script type="application/ld+json">\n'
+        f'{breadcrumb_jsonld(base, page["slug"], city)}\n</script>\n')
     title = f"House Painters &amp; Renovation — {city}, AB | Chris Lloyd Ltd"
     desc = (f"Interior &amp; exterior house painting in {city}, Alberta, "
             f"plus drywall repair and small renovation work. "
@@ -225,7 +248,7 @@ def render(page, is_draft, faq_entries=None):
 <script type="application/ld+json">
 {jsonld}
 </script>
-{faq_ld_block}</head>
+{faq_ld_block}{crumb_ld_block}</head>
 <body>
 {nav_html}<header class="hero hero-slim">
   <div class="rosette rosette-hero" aria-hidden="true"></div>

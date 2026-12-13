@@ -128,7 +128,12 @@ Conversion and leads
     configure-pages and upload-pages-artifact; gate failure blocks the Pages upload, human
     report lands in the Actions log. No other workflow changes; gate only reads.
 25. [ ] Service-area page with owner travel notes.
-26. [ ] Breadcrumb schema.
+26. [x] 2026-12-13 BreadcrumbList JSON-LD on the 4 generated area pages (task 180) --
+    gen_area_pages.breadcrumb_jsonld(base, slug, name) (pure; Home at base_url() truth ->
+    the page, 2 levels, no invented /services/ parent) wired into render() after the FAQ
+    block; check_schema_data.py adds per-page "exactly one BreadcrumbList / ascending
+    1..n / item URLs == base_url()" checks; scripts/test_breadcrumb_schema.py 7/7;
+    gen output +3 lines per page, purely additive (byte-idempotent re-check green).
 27. [ ] Blog -> area page links by tag.
 28. [ ] crawl_links covers the new pages.
 29. [ ] Sitemap update.

@@ -26,7 +26,8 @@ ENTRIES = [
 ]
 
 # The pre-FAQ area-page chrome: FAQ step must add zero new JS to these pages.
-CHROME_SCRIPT_SRC = {"assets/i18n.js", "assets/fx.js", "assets/visit-ping.js"}
+CHROME_SCRIPT_SRC = {"assets/i18n.js", "assets/fx.js", "assets/visit-ping.js",
+                     "//gc.zgo.at/count.js"}  # analytics tag added by gen (task 176)
 
 
 def area_slugs():
@@ -109,14 +110,14 @@ class TestAreaFAQ(unittest.TestCase):
             html = open(os.path.join(ROOT, slug + ".html"), encoding="utf-8").read()
             srcs = set(re.findall(r'<script[^>]*\bsrc="([^"]+)"', html))
             self.assertEqual(srcs, CHROME_SCRIPT_SRC, f"[{slug}] script src set changed")
-            self.assertEqual(len(re.findall(r"<script\b", html)), 6,
-                             f"[{slug}] script-tag count changed (3 src + 2 ld+json + year)")
+            self.assertEqual(len(re.findall(r"<script\b", html)), 8,
+                             f"[{slug}] script-tag count changed (4 src + 3 ld+json + year)")
             tags = re.findall(r"<script\b([^>]*)>", html)
             plain = [t for t in tags
                      if "src=" not in t and "application/ld+json" not in t]
             self.assertEqual(len(plain), 1)
             self.assertEqual({b.get("@type") for b in ld_blocks(html)},
-                             {"HomeAndConstructionBusiness", "FAQPage"})
+                             {"HomeAndConstructionBusiness", "FAQPage", "BreadcrumbList"})
             faq_i = html.find('<section id="faq"')
             chunk = html[faq_i:html.find("</section>", faq_i)]
             self.assertNotIn("<script", chunk)
