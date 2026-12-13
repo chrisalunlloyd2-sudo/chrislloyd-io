@@ -146,7 +146,9 @@ Conversion and leads
     maple-grades.html left to the sweep (posts.json body link covers it).
     crawl_links: clean, 9 pages, 0 dead, 0 orphans; TestCrawlLinks 8/8;
     test_blog_area_links 12/12; test_breadcrumb_schema 7/7; sitemap.xml untouched.
-29. [ ] Sitemap update.
+29. [x] 2026-12-13 sitemap covers every crawlable page; generator discovers
+    root *.html == crawl_links set; fixed is_placeholder TypeError on dict-shaped
+    post bodies (task 183). 13 URLs.
 30. [ ] Tag site-local-pages.
 
 ### Phase 4: NAP, GBP, citations (31-40) [owner-gated]
