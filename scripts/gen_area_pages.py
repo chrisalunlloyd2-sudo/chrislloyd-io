@@ -91,6 +91,50 @@ def faq_for(slug, faq_entries):
             if isinstance(e.get("areas"), list) and (slug in e["areas"] or "all" in e["areas"])]
 
 
+def area_links_for(tags, pages=None):
+    """Area page links matched by tag (case-insensitive), in page order.
+
+    Tags are matched by case-insensitive exact-string intersection between
+    the post's tags and each page's tags (see data/area-pages.json: every
+    page carries [its own slug, "edmonton"], so an "edmonton"-tagged post
+    links all four satellite pages and a slug-tagged post links only that
+    page). Returns [{"slug": ..., "name": <city>, "href": "<slug>.html"}]
+    with relative hrefs — the pages sit in the same directory as blog.html,
+    so there is deliberately no base_url() dependency. Duplicate slugs
+    collapse; empty or unknown types -> []; never raises.
+    """
+    if not isinstance(tags, list):
+        return []
+    wanted = {str(tag).strip().lower() for tag in tags if isinstance(tag, str)}
+    if not wanted:
+        return []
+    if pages is None:
+        try:
+            with open(DATA, encoding="utf-8") as f:
+                pages = json.load(f).get("pages", [])
+        except (OSError, json.JSONDecodeError):
+            return []
+    if not isinstance(pages, list):
+        return []
+    seen, out = set(), []
+    for page in pages:
+        if not isinstance(page, dict):
+            continue
+        slug = page.get("slug")
+        if not isinstance(slug, str) or not slug or slug in seen:
+            continue
+        page_tags = page.get("tags")
+        if not isinstance(page_tags, list):
+            continue
+        mine = {str(t).strip().lower() for t in page_tags if isinstance(t, str)}
+        if mine & wanted:
+            seen.add(slug)
+            out.append({"slug": slug,
+                        "name": page.get("city", slug),
+                        "href": slug + ".html"})
+    return out
+
+
 def faq_section_html(entries):
     """Static no-JS FAQ <section> for one area page ("" when nothing to show).
 

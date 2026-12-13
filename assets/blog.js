@@ -150,6 +150,41 @@
     }
   }
 
+  // Task 181 / SITE step 27: "Also serving" area-page links matched by tag —
+  // same case-insensitive intersection as gen_area_pages.area_links_for,
+  // mirrored inline (blog.js stays standalone). No matching tags -> nothing.
+  function appendAreaLinks(view, p) {
+    fetch("data/area-pages.json")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (data) {
+        if (!data || !Array.isArray(data.pages)) return;
+        var postTags = (p.tags || []).map(function (s) { return String(s).trim().toLowerCase(); });
+        if (!postTags.length) return;
+        var seen = {}, hits = [];
+        data.pages.forEach(function (pg) {           // page order, dedupe by slug
+          if (!pg || !pg.slug || seen[pg.slug]) return;
+          var mine = (pg.tags || []).map(function (s) { return String(s).trim().toLowerCase(); });
+          if (mine.some(function (tg) { return postTags.indexOf(tg) !== -1; })) {
+            seen[pg.slug] = true;
+            hits.push(pg);
+          }
+        });
+        if (!hits.length) return;
+        var row = el("p", "section-note post-area-links");
+        row.appendChild(document.createTextNode(t("Also serving:") + " "));
+        hits.forEach(function (pg, i) {
+          if (i) row.appendChild(el("span", "post-area-links-sep", " · "));
+          var a = el("a", null, pg.city);
+          a.href = pg.slug + ".html";
+          row.appendChild(a);
+        });
+        var back = view.querySelector(".back-link");
+        if (back) view.insertBefore(row, back);   // end of the body, before the back link
+        else view.appendChild(row);
+      })
+      .catch(function () {});                    // fetch/parse failure: skip the block
+  }
+
   function renderPost(p) {
     var view = document.getElementById("post-view");
     var list = document.getElementById("post-list");
@@ -159,6 +194,7 @@
     view.appendChild(el("p", "blog-date", fmtDate(p.date)));
     var paras = typeof p.body === "string" ? [p.body] : (p.body || []);
     paras.forEach(function (item) { renderBodyItem(view, item); });
+    appendAreaLinks(view, p);                     // no-op when the post has no tags
     var back = el("a", "back-link", t("← All posts"));
     back.href = "blog.html";
     view.appendChild(back);

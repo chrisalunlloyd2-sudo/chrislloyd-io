@@ -14,9 +14,14 @@ Usage:
       --body "First paragraph." --body "Second paragraph."
   python3 scripts/add_post.py --title "From a file" --date 2026-10-01 \
       --excerpt "..." --body-file post.md
+  python3 scripts/add_post.py --title "St. Albert trim week" --date 2026-10-01 \
+      --excerpt "..." --body "..." --tags st-albert --tags edmonton
 
 Posts are inserted newest-first by date. IDs are slugged from the title and
-deduplicated. Writes atomically; validates JSON before saving.
+deduplicated. Writes atomically; validates JSON before saving. Tags (task 181):
+repeated --tags flags are stored lowercased, order preserved, deduped —
+assets/blog.js matches them (case-insensitively) against data/area-pages.json
+page tags to link "Also serving:" area pages; absent tags render no links.
 """
 import argparse, json, os, re, subprocess, sys, tempfile
 
@@ -63,6 +68,9 @@ def main():
                     help="body paragraph (repeatable, in order)")
     ap.add_argument("--body-file", help="read body paragraphs from a text/markdown file "
                                         "(blank lines split paragraphs)")
+    ap.add_argument("--tags", action="append", default=[],
+                    help="post tag, lowercase preferred (repeatable) — "
+                         "blog.js matches them against data/area-pages.json tags")
     args = ap.parse_args()
 
     body = list(args.body)
@@ -77,12 +85,18 @@ def main():
 
     posts = load()
     taken = {p.get("id") for p in posts}
+    tags = []
+    for tag in args.tags:
+        lt = str(tag).strip().lower()
+        if lt and lt not in tags:  # lowercased, order preserved, deduped
+            tags.append(lt)
     entry = {
         "id": slug(args.title, taken),
         "title": args.title,
         "date": args.date,
         "excerpt": args.excerpt,
         "body": body,
+        "tags": tags,
     }
     posts.append(entry)
     posts.sort(key=lambda p: p.get("date", ""), reverse=True)
