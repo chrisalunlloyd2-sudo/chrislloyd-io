@@ -113,6 +113,7 @@ PAGE = """<!DOCTYPE html>
 </div></header>
 <main class="wrap section">
   <p class="section-note" id="disclosure">Disclosure: I earn a small commission (about 1%) on purchases made through these links, at no extra cost to you. Descriptions and features are taken from each product listing and have not been independently tested by me unless stated.</p>
+  <p class="section-note">Shopping for paint, not tools: <a href="benjamin-moore.html">the Benjamin Moore colours and products I actually use on Edmonton jobs</a>.</p>
   <details class="how" id="how-it-works">
     <summary>How prices, language and checkout work</summary>
     <p>This site is where you browse. The store, run on Shopify, handles the cart, payment and shipping, so checkout always happens there.</p>

@@ -279,6 +279,92 @@ class TestCrawlLinks(unittest.TestCase):
         self.assertEqual(dead, [("index.html", "missing.html")])
         self.assertEqual(orphans, ["unreachable.html"])
 
+    def test_generated_area_pages_are_in_crawl_page_set(self):
+        # SITE step 28: the 4 generated area pages must be part of the audit.
+        import crawl_links as cl
+        for name in ["st-albert.html", "sherwood-park.html", "spruce-grove.html",
+                     "leduc.html"]:
+            self.assertIn(name, cl.local_pages())
+
+    def test_json_sweep_post_body_links_attributed_to_blog_html(self):
+        # SITE step 28: post bodies render at runtime (assets/blog.js); a markdown
+        # link inside a body is an inbound edge from blog.html and is dead-checked.
+        import crawl_links as cl
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+                f.write('<a href="blog.html">blog</a>')
+            open(os.path.join(d, "blog.html"), "w", encoding="utf-8").close()
+            open(os.path.join(d, "real.html"), "w", encoding="utf-8").close()
+            open(os.path.join(d, "unreachable.html"), "w", encoding="utf-8").close()
+            os.makedirs(os.path.join(d, "data"))
+            with open(os.path.join(d, "data", "posts.json"), "w", encoding="utf-8") as f:
+                json.dump([{"id": "p1", "title": "t", "body": [
+                    "See [the grades page](real.html) plus <a href=\"real.html\">html too</a>.",
+                    {"img": "assets/x.webp", "alt": "media, not a link"},
+                    "And [a dead one](missing.html).",
+                ]}], f)
+            old_root = cl.ROOT
+            cl.ROOT = d
+            try:
+                dead, orphans = cl.crawl()
+            finally:
+                cl.ROOT = old_root
+        self.assertEqual(dead, [("blog.html", "missing.html")])
+        # real.html only referenced from a post body: covered, not an orphan.
+        self.assertNotIn("real.html", orphans)
+        self.assertEqual(orphans, ["unreachable.html"])
+
+    def test_json_sweep_dead_checks_area_page_slugs(self):
+        # SITE step 28: each area-pages.json entry's slug IS its page target
+        # (task 181 "Also serving" rows); slugs are dead-checked like HTML targets.
+        import crawl_links as cl
+        with tempfile.TemporaryDirectory() as d:
+            open(os.path.join(d, "index.html"), "w", encoding="utf-8").close()
+            open(os.path.join(d, "blog.html"), "w", encoding="utf-8").close()
+            open(os.path.join(d, "st-albert.html"), "w", encoding="utf-8").close()
+            os.makedirs(os.path.join(d, "data"))
+            with open(os.path.join(d, "data", "area-pages.json"), "w", encoding="utf-8") as f:
+                json.dump({"pages": [{"slug": "st-albert", "tags": ["st-albert", "edmonton"]},
+                                     {"slug": "gone-city"}]}, f)
+            old_root = cl.ROOT
+            cl.ROOT = d
+            try:
+                dead, orphans = cl.crawl()
+            finally:
+                cl.ROOT = old_root
+        self.assertEqual(dead, [("blog.html", "gone-city.html")])
+        self.assertNotIn("st-albert.html", orphans)
+
+    def test_missing_data_files_are_skipped_gracefully(self):
+        # SITE step 28: no data/ dir at all -> one-line notes, no crash, no findings.
+        import crawl_links as cl
+        with tempfile.TemporaryDirectory() as d:
+            open(os.path.join(d, "index.html"), "w", encoding="utf-8").close()
+            open(os.path.join(d, "blog.html"), "w", encoding="utf-8").close()
+            old_root = cl.ROOT
+            cl.ROOT = d
+            try:
+                dead, orphans = cl.crawl()
+            finally:
+                cl.ROOT = old_root
+        self.assertEqual(dead, [])
+        self.assertEqual(orphans, ["blog.html"])  # static audit still applies
+
+    def test_malformed_posts_json_propagates(self):
+        # SITE step 28: malformed data files fail loudly (deterministic, test-visible).
+        import crawl_links as cl
+        with tempfile.TemporaryDirectory() as d:
+            open(os.path.join(d, "index.html"), "w", encoding="utf-8").close()
+            os.makedirs(os.path.join(d, "data"))
+            with open(os.path.join(d, "data", "posts.json"), "w", encoding="utf-8") as f:
+                f.write("{not json")
+            old_root = cl.ROOT
+            cl.ROOT = d
+            try:
+                self.assertRaises(json.JSONDecodeError, cl.crawl)
+            finally:
+                cl.ROOT = old_root
+
 
 class TestAddPost(unittest.TestCase):
     def test_slug_and_dedupe_helpers(self):
