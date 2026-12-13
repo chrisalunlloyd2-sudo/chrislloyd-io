@@ -138,7 +138,14 @@ Conversion and leads
     pages carry [slug, "edmonton"]; gen_area_pages.area_links_for() (pure, fail-closed);
     add_post --tags (lowercased/deduped); blog.js "Also serving:" row (fetch-guarded,
     no matches -> nothing); test_blog_area_links.py 12/12; generated HTML byte-identical.
-28. [ ] crawl_links covers the new pages.
+28. [x] 2026-12-13 crawl_links covers the new pages (task 182) -- crawl_links.py
+    JSON sweep: data/posts.json post bodies (markdown `[t](x.html)` + `<a>` hrefs,
+    img dicts skipped) and data/area-pages.json slugs, all attributed inbound to
+    blog.html and dead-checked; benjamin-moore.html got one static inbound line
+    on products.html (mirrored in gen_store.py template so regen reproduces it);
+    maple-grades.html left to the sweep (posts.json body link covers it).
+    crawl_links: clean, 9 pages, 0 dead, 0 orphans; TestCrawlLinks 8/8;
+    test_blog_area_links 12/12; test_breadcrumb_schema 7/7; sitemap.xml untouched.
 29. [ ] Sitemap update.
 30. [ ] Tag site-local-pages.
 
