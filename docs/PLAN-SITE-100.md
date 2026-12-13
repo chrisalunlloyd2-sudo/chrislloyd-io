@@ -134,7 +134,10 @@ Conversion and leads
     block; check_schema_data.py adds per-page "exactly one BreadcrumbList / ascending
     1..n / item URLs == base_url()" checks; scripts/test_breadcrumb_schema.py 7/7;
     gen output +3 lines per page, purely additive (byte-idempotent re-check green).
-27. [ ] Blog -> area page links by tag.
+27. [x] 2026-12-13 Blog -> area page links by tag (task 181) -- data/area-pages.json
+    pages carry [slug, "edmonton"]; gen_area_pages.area_links_for() (pure, fail-closed);
+    add_post --tags (lowercased/deduped); blog.js "Also serving:" row (fetch-guarded,
+    no matches -> nothing); test_blog_area_links.py 12/12; generated HTML byte-identical.
 28. [ ] crawl_links covers the new pages.
 29. [ ] Sitemap update.
 30. [ ] Tag site-local-pages.
