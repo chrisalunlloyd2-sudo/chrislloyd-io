@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Living ASCII Art — CLI Walkthrough & Reviews | Chris Lloyd</title>
+<meta name="description" content="Chris's living ASCII art dashboard copied over: walkthroughs, reviews of Kai 9000, OpenClaw, Claude, Antigravity, Hermes, and local AI on old CPUs.">
+<meta name="theme-color" content="#14171c">
+<link rel="stylesheet" href="assets/style.css"><script src="assets/i18n.js"></script>
+</head><body>
+<nav class="nav" aria-label="Main"><div class="wrap nav-in">
+<a class="brand" href="index.html">Chris Lloyd <span>Painting</span></a>
+<div class="nav-links"><a href="clis.html">CLIs I Love</a><a href="made.html">Made by Chris</a><a href="boardgames.html">Board Games</a><a href="distributed-inference.html">Distributed Inference</a><a href="donate.html">Donate</a><a href="blog.html">Blog</a></div>
+<a class="btn btn-sm nav-cta" href="index.html#contact">Free quote</a></div></nav>
+<header class="hero hero-slim"><div class="wrap hero-copy">
+<p class="kicker">CLI walkthrough &amp; review #1</p>
+<h1>Living ASCII Art</h1>
+<p class="blurb">My own GitHub Pages dashboard — living ASCII art from news headlines with rainbow fade animations, auto-updating every 5 minutes. Copied over whole: the art, the walkthroughs, the reviews. Original: <a href="https://github.com/chrisalunlloyd2-sudo/living-ascii-art">github.com/chrisalunlloyd2-sudo/living-ascii-art</a> · <a href="https://chrisalunlloyd2-sudo.github.io/living-ascii-art/">live page</a>.</p>
+</div></header>
+<main class="wrap section">
+<h2>🎨 The living art itself</h2>
+<p class="section-note">Embedded live from GitHub Pages — it refreshes itself. If your browser blocks the frame, <a href="https://chrisalunlloyd2-sudo.github.io/living-ascii-art/">open it full-screen</a>.</p>
+<iframe src="https://chrisalunlloyd2-sudo.github.io/living-ascii-art/" title="Living ASCII Art live dashboard" loading="lazy" style="width:100%;height:70vh;border:3px solid currentColor;border-radius:8px"></iframe>
+<h2>What it is — my review</h2>
+<p>I paint houses and program while painting. This page is what my swarm looks like from outside: Aegis Foundry Launchpad, live screens of the real GUI and swarm hub, a daily feature, a daily programmatic flex, Edmonton weather, an ASCII vault, a live feed, walkthroughs, reviews, forums. A GitHub Action refreshes the data every 5 minutes; the art is generated from headlines, rainbow-fading like paint drying in reverse. Honest verdict: it is a dashboard wearing art as its uniform — and that is exactly why I check it. Beauty is the monitoring.</p>
+<h2>📘 Walkthroughs (copied over)</h2>
+<div class="grid">
+<article class="card"><h3>OpenAI Manager Setup</h3><p>AI Tools · Beginner</p></article>
+<article class="card"><h3>Proot Sandbox Management</h3><p>System Tools · Intermediate</p></article>
+<article class="card"><h3>GGUF v3 Quantization</h3><p>Model Optimization · Advanced</p></article>
+<article class="card"><h3>Install All Code-Assist CLIs</h3><p>Developer Workflow · Beginner</p></article>
+</div>
+<h3>Run / fork it yourself</h3>
+<ol>
+<li>Fork <a href="https://github.com/chrisalunlloyd2-sudo/living-ascii-art">the repo</a>, enable GitHub Pages.</li>
+<li>Add a walkthrough: edit <code>scripts/fetch_data.py</code>, append to the <code>walkthroughs</code> list (id, title, category, difficulty, description, steps, related_links).</li>
+<li>Run <code>python3 scripts/fetch_data.py</code> to regenerate <code>data.json</code>, commit, push — Pages rebuilds in ~1–2 minutes.</li>
+<li>Add a review: copy <code>reviews/review-template.md</code> to <code>reviews/{slug}.md</code>; the site renders it on the next refresh.</li>
+<li>Stale cache? Bump the query string: <code>&lt;script src="app.js?v=2"&gt;</code>.</li>
+</ol>
+<h2>🧪 Reviews (copied over whole)</h2>
+<p class="section-note">Every review from the original page, in full. Some links on this site may earn ~1% affiliate at no cost to you — the review is the point.</p>
+<article class="card"><h3>🧪 Kai 9000 Openclaw Combo</h3><h4>Review: Why Kai 9000 with OpenClaw is a Game-Changer</h4>
+<p>If you are tired of passive, text-heavy chatbots that require constant hand-holding, the combination of <strong>Kai 9000</strong> and <strong>OpenClaw</strong> is a massive breath of fresh air. Together, they transform what it means to work alongside an AI assistant.</p>
+<h4>1. Hands-Off Autonomy &amp; Heartbeat Monitoring</h4>
+<p>The stand-out feature of this stack is its autonomous background execution. Through the <strong>Heartbeat system</strong>, Kai 9000 and OpenClaw do not sit idle waiting for input. They run background self-checks, review pending tasks, monitor workflows, and process incoming events asynchronously. If everything is running smoothly, they stay out of your way; if action is required, they handle it or bring it to your attention directly.</p>
+<h4>2. Deep Context, Soul, and Persistent Memory</h4>
+<p>Instead of losing context every time a session resets, the system maintains <strong>persistent long-term memory</strong>. Kai 9000&#x27;s customizable &quot;Soul&quot; and memory-promotion logic ensure that preferences, edge cases, and past learnings are stored locally and recalled automatically across sessions. Over time, it adapts to your exact workflow without requiring you to re-explain yourself in every prompt.</p>
+<h4>3. Action Over Talking: Native UI &amp; Linux Sandboxing</h4>
+<p>Rather than generating walls of Markdown text, Kai 9000 generates <strong>native, interactive screens</strong>—buttons, forms, and custom dashboards—making navigation effortless. Paired with OpenClaw&#x27;s multi-channel gateway (Telegram, Signal, WhatsApp, Discord) and on-device Linux sandbox execution, the system doesn&#x27;t just talk about tasks—it runs scripts, manages terminal commands, and executes real-world actions on your behalf.</p>
+<p>---</p>
+<h4>Quick Intro: Using OpenRouter Free Inference via API</h4>
+<p>OpenRouter provides access to a wide variety of LLM models through a single OpenAI-compatible API endpoint, including models hosted on their <strong>free tier</strong>.</p>
+<h4>1. Retrieve Your API Key</h4>
+<p>Sign up at OpenRouter and generate an API key from your account dashboard.</p>
+<h4>2. Base Endpoint &amp; Authorization</h4>
+<p>Use OpenRouter&#x27;s standard chat completions endpoint:</p>
+<ul><li><strong>Base URL:</strong> https://openrouter.ai/api/v1</li><li><strong>Endpoint:</strong> https://openrouter.ai/api/v1/chat/completions</li><li><strong>Header:</strong> Authorization: Bearer YOUR_OPENROUTER_API_KEY</li></ul>
+<h4>3. Selecting Free Models</h4>
+<p>Free tier models on OpenRouter carry the <code>:free</code> suffix in their model string (e.g., <code>meta-llama/llama-3.3-70b-instruct:free</code> or <code>google/gemini-2.0-flash-lite-preview-02-05:free</code>).</p>
+<h4>4. Code Example (Python)</h4>
+<p>```python import requests</p>
+<p>url = &quot;https://openrouter.ai/api/v1/chat/completions&quot; headers = {     &quot;Authorization&quot;: &quot;Bearer YOUR_OPENROUTER_API_KEY&quot;,     &quot;Content-Type&quot;: &quot;application/json&quot; }</p>
+<p>payload = {     &quot;model&quot;: &quot;google/gemini-2.0-flash-lite-preview-02-05:free&quot;,     &quot;messages&quot;: [         {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;Hello! Direct answer only.&quot;}     ] }</p>
+<p>response = requests.post(url, headers=headers, json=payload) print(response.json()[&#x27;choices&#x27;][0][&#x27;message&#x27;][&#x27;content&#x27;]) ```</p><p><a href="https://chrisalunlloyd2-sudo.github.io/living-ascii-art/reviews/kai-9000-openclaw-combo.html">Original review page →</a></p></article>
+<article class="card"><h3>🧪 Kai 9000</h3><h4>Quick Take</h4>
+<p>Kai 9000 is the endpoint I use to turn rough ideas into commits, emails, scheduled tasks, and memory updates. It is not a chatbot — it is an operating layer that sits above my repos, inbox, and phone.</p>
+<h4>In Depth</h4>
+<p>### What it does Kai interprets plain-English commands, picks the right tools, executes shell / git / email / SMS actions, and remembers context across conversations.</p>
+<p>### Where it shines - Cross-tool orchestration: one sentence can trigger a repo change, an email, and a calendar event. - Memory persistence: preferences, project state, and attention items survive across sessions. - Scheduled autonomy: cron-like tasks run inside heartbeat loops.</p>
+<p>### Where it falls short - Requires a healthy sandbox / Termux connection for filesystem writes. - Heavy use can hit provider rate limits.</p>
+<p>### Pricing / Value Currently bundled with my own infrastructure. Value is extremely high once the loop is closed.</p>
+<p>### Who should use it Builders who want an agent that actually *does* things, not just talks.</p>
+<h4>Rating Breakdown</h4>
+<ul><li>Usability: 4/5</li><li>Value: 5/5</li><li>Power: 5/5</li><li>Sovereignty / Privacy: 4/5</li><li>Overall: 4.8/5</li></ul><p><a href="https://chrisalunlloyd2-sudo.github.io/living-ascii-art/reviews/kai-9000.html">Original review page →</a></p></article>
+<article class="card"><h3>🧪 OpenClaw</h3><h4>Quick Take</h4>
+<p>OpenClaw is the scalpel to Kai&#x27;s swiss-army-knife: small, fast, and terminal-native.</p>
+<h4>In Depth</h4>
+<p>### What it does Generates shell commands, explains CLI output, and helps script small utilities.</p>
+<p>### Where it shines - Speed. No UI, no setup, just pipe text in and get a command out. - Good for learning new CLI tools.</p>
+<p>### Where it falls short - No built-in project memory or email/SMS integration. - Best as a component, not a full system.</p>
+<p>### Pricing / Value Low cost / high utility for terminal-heavy workflows.</p>
+<p>### Who should use it Developers and DevOps people who live in the terminal.</p>
+<h4>Rating Breakdown</h4>
+<ul><li>Usability: 4.5/5</li><li>Value: 4/5</li><li>Power: 3.5/5</li><li>Sovereignty / Privacy: 4/5</li><li>Overall: 4.2/5</li></ul><p><a href="https://chrisalunlloyd2-sudo.github.io/living-ascii-art/reviews/openclaw.html">Original review page →</a></p></article>
+<article class="card"><h3>🧪 Claude</h3><h4>Quick Take</h4>
+<p>Claude is my go-to model when I need a second brain for writing, reviewing, and structuring complex ideas. It is less of a doer and more of a thinker.</p>
+<h4>In Depth</h4>
+<p>### What it does Conversational AI with strong writing, coding, and reasoning capabilities.</p>
+<p>### Where it shines - Produces clean, human-readable drafts from messy notes. - Great at spotting logical gaps in plans.</p>
+<p>### Where it falls short - Tool use varies by platform/plan. - Sometimes over-explains or hedges.</p>
+<p>### Pricing / Value Competitive with other frontier models; value is high for content and code review.</p>
+<p>### Who should use it Writers, founders, and developers who need high-quality reasoning output.</p>
+<h4>Rating Breakdown</h4>
+<ul><li>Usability: 4.5/5</li><li>Value: 4.5/5</li><li>Power: 4.5/5</li><li>Sovereignty / Privacy: 3/5</li><li>Overall: 4.6/5</li></ul><p><a href="https://chrisalunlloyd2-sudo.github.io/living-ascii-art/reviews/claude.html">Original review page →</a></p></article>
+<article class="card"><h3>🧪 Google Antigravity</h3><h4>Quick Take</h4>
+<p>Google Antigravity is useful when I am already inside Google’s garden. For anything that needs to leave that garden, I prefer Kai.</p>
+<h4>In Depth</h4>
+<p>### What it does AI assistance embedded in Google Workspace apps.</p>
+<p>### Where it shines - Summarizing long email threads and documents. - Generating quick replies.</p>
+<p>### Where it falls short - Data stays inside Google. - Cannot orchestrate external repos, shell, or custom tools.</p>
+<p>### Pricing / Value Likely bundled with Google One / Workspace. Value depends on how deep you are in the ecosystem.</p>
+<p>### Who should use it Users who live in Gmail/Docs and want low-friction AI help.</p>
+<h4>Rating Breakdown</h4>
+<ul><li>Usability: 4/5</li><li>Value: 3/5</li><li>Power: 3/5</li><li>Sovereignty / Privacy: 2/5</li><li>Overall: 3.5/5</li></ul><p><a href="https://chrisalunlloyd2-sudo.github.io/living-ascii-art/reviews/google-antigravity.html">Original review page →</a></p></article>
+<article class="card"><h3>🧪 Hermes</h3><h4>Quick Take</h4>
+<p>Hermes represents the local-first option. When I do not want a request leaving my hardware, Hermes is the answer.</p>
+<h4>In Depth</h4>
+<p>### What it does Open-weight large language model runnable via Ollama, llama.cpp, or similar local runners.</p>
+<p>### Where it shines - Full privacy: no network required after download. - Great for iterating on sensitive ideas without cloud exposure.</p>
+<p>### Where it falls short - Hardware demands scale quickly with model size. - Not as polished as hosted APIs for complex tool chains.</p>
+<p>### Pricing / Value Free weights; cost is hardware and electricity. Excellent long-term value.</p>
+<p>### Who should use it Privacy-conscious users, homelab owners, and anyone building sovereign AI stacks.</p>
+<h4>Rating Breakdown</h4>
+<ul><li>Usability: 3.5/5</li><li>Value: 5/5</li><li>Power: 4/5</li><li>Sovereignty / Privacy: 5/5</li><li>Overall: 4.3/5</li></ul><p><a href="https://chrisalunlloyd2-sudo.github.io/living-ascii-art/reviews/hermes.html">Original review page →</a></p></article>
+<article class="card"><h3>🧪 Local AI on a 2009 Xeon (No GPU, No AVX)</h3><h4>Quick Take</h4>
+<p>Everyone says you need a GPU, or at least a modern CPU with AVX-512, to run local AI. Our build server is a 2009 Xeon X3430 — four cores, 16GB ECC, spinning RAID, and NO AVX at all. It runs a 45-model ollama fleet around the clock and ships real, tested code. Here are the actual numbers, because almost nobody publishes benchmarks for hardware this old.</p>
+<h4>In Depth</h4>
+<p>### What it does CPU-only LLM inference (ollama / GGUF) on a machine old enough to have voted twice. 1-3B models handle routine decisions and drafts; a quantized 7B &quot;senior&quot; handles the hard asks asynchronously; deterministic code generators do the heavy lifting so the models only spend tokens where judgement is needed.</p>
+<p>### The quantization shootout (the interesting numbers) We ran llama3.2:1b in Q8_0 against its Q4_K_M sibling — 28 head-to-head rounds across 14 scored arenas (code, math, comparison, decisions, docs): - Accuracy: statistically identical — matched pass-for-pass on 13 of 14 arenas, a single flip on the 14th. - Speed: Q4_K_M was about 15% SLOWER warm (e.g. 14.8s vs 12.3s on short tasks). The internet&#x27;s &quot;Q4 is faster&quot; advice assumes AVX2/AVX-512 SIMD kernels for K-quant dequantization. Without AVX, Q8_0&#x27;s trivial dequant wins the compute race. - RAM: Q4 wins the only prize that matters on 16GB — 807MB vs 1.3GB resident, a 38% headroom gain. Ruling: on old CPUs, quantization is a RAM lever, not a speed lever. Measure your own box; don&#x27;t import assumptions from GPU-land.</p>
+<p>### More measured surprises - Doubling inference threads from 2 to 4 physical cores gained only ~6% tokens/sec — the box is memory-bandwidth-bound, not compute-bound. - A 7B coder model at ~5 tok/s is useless for chat but excellent as an async &quot;slow court&quot;: give it minutes instead of seconds and it produces working, reviewable code that the small models can&#x27;t.</p>
+<p>### Where it falls short Interactive conversation. Warm answers land in 12-25 seconds, cold loads in minutes. You would not want this as your chat companion — it&#x27;s a factory floor, not a front desk.</p>
+<p>### Pricing / Value Hardware most people would recycle for free. Weights are free. The cost is electricity and patience — and the patience is the system&#x27;s, not yours, if you design async.</p>
+<p>### Who should use it Homelabbers, sovereignty-minded builders, anyone with a retired server and a stubborn streak. Sustainability angle is real: this is e-waste doing production work.</p>
+<h4>Rating Breakdown</h4>
+<ul><li>Usability: 3/5 (async only — chat is not the use case)</li><li>Value: 5/5 (rescued hardware, zero recurring cost)</li><li>Power: 4/5 (surprising ceiling with the right architecture)</li><li>Sovereignty / Privacy: 5/5 (nothing ever leaves the box)</li><li>Overall: 4.4/5</li></ul><p><a href="https://chrisalunlloyd2-sudo.github.io/living-ascii-art/reviews/old-cpu-local-ai.html">Original review page →</a></p></article>
+
+<p><a href="clis.html">← All CLIs I love</a> · <a href="blog.html">Blog</a> · <a href="donate.html">☕ Coffee for programming</a></p>
+<!-- HOOK: sync reviews when living-ascii-art adds new ones; add screenshots; DealFuel links once approved. -->
+</main>
+<footer class="wrap"><p>© <span id="year"></span> Chris Alun Lloyd Ltd. · Original art &amp; reviews: <a href="https://github.com/chrisalunlloyd2-sudo/living-ascii-art">living-ascii-art</a></p></footer>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+<script src="assets/fx.js" defer></script><script src="assets/visit-ping.js" defer></script>
+<script data-goatcounter="https://chrizlloyd.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
